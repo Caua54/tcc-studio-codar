@@ -1,11 +1,16 @@
-.pace {
-  -webkit-pointer-events: none;
-  pointer-events: none;
-  -webkit-user-select: none;
-  -moz-user-select: none;
-  user-select: none;
-}
 
+.pace {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0,0,0,0.9); /* fundo preto */
+  z-index: 3000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
 .pace-inactive {
   display: none;
 }
@@ -36,22 +41,15 @@
 }
 
 .pace .pace-activity {
-  display: block;
-  position: fixed;
-  z-index: 2000;
-  top: 50%;
-  right: 50%;
-  width: 34px;
-  height: 34px;
-  border: solid 3px transparent;
+  width: 60px;
+  height: 60px;
+  border: 6px solid rgba(255,255,255,0.2);
   border-top-color: #fff;
-  border-left-color: #fff;
   border-radius: 50%;
-  -webkit-animation: pace-spinner 400ms linear infinite;
-  -moz-animation: pace-spinner 400ms linear infinite;
-  -ms-animation: pace-spinner 400ms linear infinite;
-  -o-animation: pace-spinner 400ms linear infinite;
-  animation: pace-spinner 400ms linear infinite;
+  animation: spin 1s linear infinite;
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
 }
 
 @-webkit-keyframes pace-spinner {
