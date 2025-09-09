@@ -1,3 +1,29 @@
+<?php
+session_start();
+include 'config.php';
+
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    $email = $_POST['email'];
+    $senha = $_POST['senha'];
+
+    $sql = "SELECT * FROM register WHERE email = '$email'";
+    $result = $conn->query($sql);
+
+    if ($result && $result->num_rows == 1) {
+        $user = $result->fetch_assoc();
+        if (password_verify($senha, $user['senha'])) {
+            $_SESSION['usuario'] = $user['nome'];
+            header("Location: index.html"); // ou outra página protegida
+            exit();
+        } else {
+            echo "<div class='alert alert-danger'>Senha incorreta!</div>";
+        }
+    } else {
+        echo "<div class='alert alert-danger'>Usuário não encontrado!</div>";
+    }
+    $conn->close();
+}
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -40,14 +66,14 @@
           </div>
 
           <div class="card-title text-uppercase text-center py-3">Entrar</div>
-          <form action="cadastrar.php">
+         <form action="login.php" method="post">
           <div class="form-group">
           </div>
 
           <div class="form-group">
           <label for="exampleInputEmailId" class="sr-only">Email</label>
           <div class="position-relative has-icon-right">
-          <input type="text" id="exampleInputEmailId" class="form-control input-shadow" placeholder="Seu Email">
+          <input type="text" id="exampleInputEmailId" name="email" class="form-control input-shadow" placeholder="Seu Email">
           <div class="form-control-position">
           <i class="icon-envelope-open"></i>
           </div>
@@ -57,7 +83,7 @@
           <div class="form-group">
           <label for="exampleInputPassword" class="sr-only">Senha</label>
           <div class="position-relative has-icon-right">
-          <input type="text" id="exampleInputPassword" class="form-control input-shadow" placeholder="Sua Senha">
+          <input type="password" id="exampleInputPassword" name="senha" class="form-control input-shadow" placeholder="Sua Senha">
           <div class="form-control-position">
           <i class="icon-lock"></i>
           </div>
@@ -71,9 +97,9 @@
           </div>
           </div>
           
-          <button type="button" class="btn btn-light btn-block waves-effect waves-light">Entrar</button>
+          <button type="submit" class="btn btn-light btn-block waves-effect waves-light">Entrar</button>
           <div class="card-footer text-center py-3">
-          <p class="text-warning mb-0">Não tem conta? <a href="register.html"> Crie agora</a></p>
+          <p class="text-warning mb-0">Não tem conta? <a href="register.php"> Crie agora</a></p>
           </div>
           </div>
           
