@@ -13,7 +13,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $user = $result->fetch_assoc();
         if (password_verify($senha, $user['senha'])) {
             $_SESSION['usuario'] = $user['nome'];
-            header("Location: index.html"); // ou outra página protegida
+            header("Location: /STUDIOCODAR/studio/index.html"); // ou outra página protegida
             exit();
         } else {
             echo "<div class='alert alert-danger'>Senha incorreta!</div>";

@@ -19,18 +19,32 @@
     
     <!-- Custom Chat Styles -->
     <style>
-        #history-list li {
-    border: 1px solid white;
-    padding: 10px;
-    margin-bottom: 10px;
-    border-radius: 5px;
-    cursor: pointer;
-    transition: background 0.2s;
-}
+        /* ...existing code... */
 
-#history-list li:hover {
-    background: rgba(255, 255, 255, 0.1);
-}
+        /* histórico: rolagem para baixo e layout vertical */
+        #history-list {
+            max-height: calc(100vh - 220px); /* ajuste se tiver header maior/menor */
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            padding: 0;
+            margin: 0;
+            list-style: none;
+        }
+
+        #history-list li {
+            border: 1px solid rgba(255,255,255,0.12);
+            padding: 10px;
+            margin: 0 0 10px 0;
+            border-radius: 5px;
+            background: rgba(0,0,0,0.06);
+            word-break: break-word;
+        }
+
+        #history-list li:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
         .chat-layout {
             display: flex;
             height: calc(100vh - 60px);
@@ -95,12 +109,7 @@
                     <h5 class="logo-text">Studio Codar</h5>
      </a>
    </div>
-   <div class="avatar-container">
-  <span class="username">Usuário</span>
-  <span style="float:right; margin-left:10px;">
-    <i class="fa fa-user-circle fa-2x" style="color:#225dff;"></i>
-  </span>
-</div>
+  
 
    <ul class="sidebar-menu do-nicescrol">
       <li class="sidebar-header">PROJETAR</li>
@@ -128,16 +137,17 @@
       </li>
       <li>
 
-       <a href="register.html">
+        <a href="../logar/register.php">
          <i class="zmdi zmdi-account-add"></i><span>Registrar</span>
         </a>
       </li>
       
       <li>
-        <a href="login.html">
+        <a href="../logar/login.php">
           <i class="zmdi zmdi-account"></i> <span>Entrar</span>
         </a>
       </li>
+       
       
       
    
@@ -177,7 +187,22 @@
     <script src="assets/js/sidebar-menu.js"></script>
     <script src="assets/js/app-script.js"></script>
     <script src="main.js"></script>
+    <script>
+      // auto-scroll para baixo ao carregar e quando novos itens são adicionados
+      (function(){
+        const list = document.getElementById('history-list');
+        if(!list) return;
+        // rolar ao carregar a página
+        window.addEventListener('load', () => {
+          list.scrollTop = list.scrollHeight;
+        });
+        // observar adição de items e rolar para o fim
+        const obs = new MutationObserver(() => {
+          list.scrollTop = list.scrollHeight;
+        });
+        obs.observe(list, { childList: true });
+      })();
+    </script>
     <script src="https://cdn.jsdelivr.net/npm/pace-js@latest/pace.min.js"></script>
 </body>
 </html>
- 

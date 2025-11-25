@@ -1,0 +1,53 @@
+/* Add gradient background */
+body.bg-theme {
+    background: linear-gradient(45deg, #1a2980, #26d0ce);
+    background-attachment: fixed;
+}
+
+/* Enhance content readability */
+.content-wrapper {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border-radius: 15px;
+    padding: 30px;
+    margin: 20px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+}
+
+/* Style table */
+table {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+th {
+    background: rgba(0, 0, 0, 0.3);
+    color: #fff;
+    font-weight: 500;
+}
+
+td {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Enhance headings */
+h1, h2, h3, h4 {
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+    margin-bottom: 20px;
+}
+
+/* Style lists */
+ul, ol {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 20px 40px;
+    border-radius: 10px;
+}
+
+/* Add hover effects */
+.sidebar-menu li a:hover {
+    background: rgba(255, 255, 255, 0.1);
+    transform: translateX(5px);
+    transition: all 0.3s ease;
+}
