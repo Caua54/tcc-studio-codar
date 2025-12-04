@@ -1,3 +1,8 @@
+<?php
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+?>
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -91,60 +96,24 @@
 
   <!-- Start wrapper-->
   <div id="wrapper">
+ 
+  <!--Start sidebar-wrapper-->
+   <div id="sidebar-wrapper" data-simplebar="" data-simplebar-auto-hide="true">
 
-    <!--Start sidebar-wrapper-->
-    <div id="sidebar-wrapper" data-simplebar="" data-simplebar-auto-hide="true">
-      <div class="brand-logo">
-        <a href="index.html">
-          <img src="assets/images/Design_sem_nome-removebg-preview.png" class="logo-icon" alt="logo icon" style="width: 100px; height: auto;">
-          <h5 class="logo-text">Studio Codar</h5>
-     </a>
-   </div>
-  
+    
+  <div class="brand-logo">
+    <a href="index.php">
+      <img src="assets/images/Design_sem_nome-removebg-preview.png" class="logo-icon" alt="logo icon" style="width: 100px; height: auto;">
+      <h5 class="logo-text">Studio Codar</h5>
+    </a>
+  </div>
 
-   <ul class="sidebar-menu do-nicescrol">
-      <li class="sidebar-header">PROJETAR</li>
-      <li>
-        <a href="index.html">
-          <i class="zmdi zmdi-view-dashboard"></i> <span>Menu</span>
-        </a>
-      </li>
+  <?php include '../logar/sidebar.php'; ?>
 
-      <li>
-        <a href="icons.html">
-          <i class="zmdi zmdi-invert-colors"></i> <span>Códigos</span>
-        </a>
-      </li>
-
-      <li>
-        <a href="programar.html">
-          <i class="zmdi zmdi-format-list-bulleted"></i> <span>Programar</span>
-        </a>
-      </li>
-       <li>
-        <a href="aplicações.html">
-         <i class="zmdi zmdi-apps"></i><span>Aplicações</span>
-        </a>
-      </li>
-      <li>
-
-      <a href="../logar/register.php">
-         <i class="zmdi zmdi-account-add"></i><span>Registrar</span>
-        </a>
-      </li>
-      
-      <li>
-        <a href="../logar/login.php">
-          <i class="zmdi zmdi-account"></i> <span>Entrar</span>
-        </a>
-      </li>
-      
+</div>
    
 
-      <li class="sidebar-header">ASSISTÊNCIA</li>
-      <li><a href="important.html"><i class="zmdi zmdi-coffee text-danger"></i> <span>Importante</span></a></li>
-      <li><a href="TechBot.html"><i class="zmdi zmdi-chart-donut text-success"></i> <span>TechBotIA 1.5</span></a></li>
-    </div>
+   </div>
     <!--End sidebar-wrapper-->
 
  

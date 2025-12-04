@@ -1,3 +1,8 @@
+<?php
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -37,62 +42,20 @@
  
   <!--Start sidebar-wrapper-->
    <div id="sidebar-wrapper" data-simplebar="" data-simplebar-auto-hide="true">
-     <div class="brand-logo">
-      <a href="index.html">
-       <img src="assets/images/Design_sem_nome-removebg-preview.png" class="logo-icon" alt="logo icon" style="width: 100px; height: auto;">
 
-       <h5 class="logo-text">Studio Codar</h5>
-     </a>
-   </div>
+    
+  <div class="brand-logo">
+    <a href="index.php">
+      <img src="assets/images/Design_sem_nome-removebg-preview.png" class="logo-icon" alt="logo icon" style="width: 100px; height: auto;">
+      <h5 class="logo-text">Studio Codar</h5>
+    </a>
+  </div>
+
+  <?php include '../logar/sidebar.php'; ?>
+
+</div>
    
 
-   <ul class="sidebar-menu do-nicescrol">
-      <li class="sidebar-header">PROJETAR</li>
-      <li>
-        <a href="index.html">
-          <i class="zmdi zmdi-view-dashboard"></i> <span>Menu</span>
-        </a>
-      </li>
-
-      <li>
-        <a href="icons.html">
-          <i class="zmdi zmdi-invert-colors"></i> <span>Códigos</span>
-        </a>
-      </li>
-
-      <li>
-        <a href="programar.html">
-          <i class="zmdi zmdi-format-list-bulleted"></i> <span>Programar</span>
-        </a>
-      </li>
-       <li>
-        <a href="aplicações.html">
-         <i class="zmdi zmdi-apps"></i><span>Aplicações</span>
-        </a>
-      </li>
-      <li>
-
-       <a href="../logar/register.php">
-         <i class="zmdi zmdi-account-add"></i><span>Registrar</span>
-        </a>
-      </li>
-      
-      <li>
-        <a href="../logar/login.php">
-          <i class="zmdi zmdi-account"></i> <span>Entrar</span>
-        </a>
-      </li>
-      
-      
-   
-
-      <li class="sidebar-header">ASSISTÊNCIA</li>
-      <li><a href="important.html"><i class="zmdi zmdi-coffee text-danger"></i> <span>Importante</span></a></li>
-       <li><a href="TechBot.html"><i class="zmdi zmdi-chart-donut text-success"></i> <span>TechBotIA 1.5</span></a></li>
-
-
-    </ul>
-   
    </div>
    <!--End sidebar-wrapper-->
 
@@ -132,7 +95,7 @@
                     <div class="progress my-3" style="height:3px;">
                        <div class="progress-bar" style="width:55%"></div>
                     </div>
-                  <p class="mb-0 text-white small-font"> <a href="programar.html" class="text-white">Executar</a> > <span class="float-right"> <i class="zmdi zmdi-long-arrow-up"></i></span></p>
+                  <p class="mb-0 text-white small-font"> <a href="programar.php" class="text-white">Executar</a> > <span class="float-right"> <i class="zmdi zmdi-long-arrow-up"></i></span></p>
                 </div>
             </div>
             <div class="col-12 col-lg-6 col-xl-3 border-light">
@@ -141,7 +104,7 @@
                     <div class="progress my-3" style="height:3px;">
                        <div class="progress-bar" style="width:55%"></div>
                     </div>
-                  <p class="mb-0 text-white small-font"> <a href="icons.html" class="text-white">Ver e aprender</a> ><span class="float-right"><i class="zmdi zmdi-long-arrow-up"></i></span></p>
+                  <p class="mb-0 text-white small-font"> <a href="icons.php" class="text-white">Ver e aprender</a> ><span class="float-right"><i class="zmdi zmdi-long-arrow-up"></i></span></p>
                 </div>
             </div>
             

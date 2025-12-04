@@ -1,3 +1,8 @@
+<?php
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -49,7 +54,7 @@
 		   </div>
 		  </div>
 		   <div class="card-footer text-center py-3">
-		    <p class="text-warning mb-0">Return to the <a href="login.html"> Sign In</a></p>
+		    <p class="text-warning mb-0">Return to the <a href="login.php"> Sign In</a></p>
 		  </div>
 	     </div>
 	     </div>

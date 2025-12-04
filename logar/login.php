@@ -1,6 +1,7 @@
 <?php
 session_start();
-include 'config.php';
+include __DIR__ . '/../config.php';
+
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $email = $_POST['email'];
@@ -11,9 +12,16 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     if ($result && $result->num_rows == 1) {
         $user = $result->fetch_assoc();
+
         if (password_verify($senha, $user['senha'])) {
-            $_SESSION['usuario'] = $user['nome'];
-            header("Location: /STUDIOCODAR/studio/index.html"); // ou outra página protegida
+
+            // >>> CORREÇÃO AQUI <<<
+            $_SESSION['id']    = $user['id'];
+            $_SESSION['nome']  = $user['nome'];
+            $_SESSION['email'] = $user['email'];
+            $_SESSION['foto']  = $user['foto'];   // <-- ADICIONA AQUI
+
+            header("Location: /STUDIOCODAR/studio/index.php");
             exit();
         } else {
             echo "<div class='alert alert-danger'>Senha incorreta!</div>";
@@ -100,6 +108,10 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
           <button type="submit" class="btn btn-light btn-block waves-effect waves-light">Entrar</button>
           <div class="card-footer text-center py-3">
           <p class="text-warning mb-0">Não tem conta? <a href="register.php"> Crie agora</a></p>
+          </div>
+     
+          <div class="card-footer text-center py-3">
+          <p class="text-warning mb-0">ou então<a href="/studiocodar/studio/index.php"> Continuar sem conta</a></p>
           </div>
           </div>
           
